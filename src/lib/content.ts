@@ -17,7 +17,7 @@ export const events: EventItem[] = [
       'Introducing Columbia 4 PanCAN through its first tabling event to a Columbia student audience. Come by Lerner Ramps for some yummy Purple PanCAN Ube cookies and to learn more about pancreatic cancer research.',
     event_date: 'Friday, November 13, 2026',
     location: 'Lerner Ramps',
-    photo_url: '/images/events/awareness-tabling.webp',
+    photo_url: '/images/events/first-tabling.jpg',
     is_upcoming: true,
     sort_order: 0,
   },
