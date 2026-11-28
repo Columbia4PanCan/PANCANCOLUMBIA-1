@@ -9,7 +9,7 @@
 /* Proportions of the supplied desktop masthead, measured against its width. */
 .site-header {
   display: grid;
-  grid-template-columns: 45.1vw 29.6vw minmax(0, 1fr);
+  grid-template-columns: 45.1vw minmax(0, 1fr);
   align-items: center;
   min-height: clamp(112px, 11.2vw, 220px);
   padding: 12px 1.6vw;
@@ -51,7 +51,9 @@
 .main-nav {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
+  gap: clamp(32px, 5.6vw, 110px);
+  padding-right: 1.6vw;
 }
 
 .chapter-name {
@@ -80,8 +82,8 @@
 
 @media (max-width: 900px) {
   .site-header {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 4px 16px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
     min-height: auto;
     padding: 14px clamp(14px, 3vw, 24px) 6px;
   }
@@ -111,6 +113,7 @@
     grid-row: 2;
     justify-content: center;
     gap: clamp(20px, 6vw, 54px);
+    padding-right: 0;
   }
 }
 
