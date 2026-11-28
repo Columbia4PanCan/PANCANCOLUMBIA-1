@@ -174,3 +174,13 @@
   }
 }
 
+
+.pageBanner {
+  place-items: center;
+  min-height: clamp(150px, 15vw, 240px);
+  border-bottom: 4px solid var(--purple);
+}
+
+.pageBanner .bannerCaption {
+  padding-block: 1rem;
+}

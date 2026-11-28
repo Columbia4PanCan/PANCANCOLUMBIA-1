@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageBanner } from '@/components/page-banner';
 import { Text } from '@/components/text';
 import { boardMembers, site } from '@/lib/site';
 import styles from './contact.module.css';
@@ -8,7 +9,7 @@ export const metadata: Metadata = { title: 'Contact' };
 export default function Contact() {
   return (
     <>
-      <h1 className="sr-only">Contact</h1>
+      <PageBanner title="Contact" photo="/images/columbia-pancan-community.jpg" width={1200} height={1600} position="50% 36%" />
 
       <section className={styles.org} aria-label="Email us">
         <Text as="h2">Email Us</Text>

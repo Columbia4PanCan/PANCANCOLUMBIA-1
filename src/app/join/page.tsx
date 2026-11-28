@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageBanner } from '@/components/page-banner';
 import { Text } from '@/components/text';
 import styles from './join.module.css';
 
@@ -40,7 +41,7 @@ const forms = [
 export default function Join() {
   return (
     <>
-      <h1 className="sr-only">Join</h1>
+      <PageBanner title="Join" photo="/images/pancan-community-event.jpg" width={1600} height={1200} position="50% 42%" />
       <section className={styles.forms} aria-label="Ways to get involved">
         <ul className={styles.grid}>
           {forms.map(({ slug, name, description, action, url }) => (

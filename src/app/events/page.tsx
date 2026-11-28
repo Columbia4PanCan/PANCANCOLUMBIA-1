@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PageBanner } from '@/components/page-banner';
 import { Text } from '@/components/text';
 import { events } from '@/lib/content';
 import styles from './events.module.css';
@@ -17,7 +18,7 @@ export default function Events() {
 
   return (
     <>
-      <h1 className="sr-only">Events</h1>
+      <PageBanner title="Events" photo="/images/events/first-tabling.jpg" width={1600} height={1426} position="50% 40%" />
 
       {upcoming.length > 0 && (
         <section className={styles.upcoming} aria-label="Upcoming events">
