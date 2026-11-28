@@ -4,3 +4,11 @@ out/
 .env*
 *.tsbuildinfo
 .DS_Store
+
+# Local deployment state and private credentials
+.vercel/
+.supabase/
+*.pem
+*.key
+*.p12
+*.pfx
