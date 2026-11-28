@@ -178,9 +178,13 @@
 .pageBanner {
   place-items: center;
   min-height: clamp(150px, 15vw, 240px);
-  background: var(--purple);
+  background: #d1b7e7;
 }
 
 .pageBanner .bannerCaption {
   padding-block: 1rem;
+}
+
+.pageBanner .bannerCaption h1 {
+  background: transparent;
 }
