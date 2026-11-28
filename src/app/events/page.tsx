@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
-import { AddEventButton, EventToolbar } from '@/components/admin/event-admin';
-import { Editable } from '@/components/editable';
-import { PageBlocks } from '@/components/page-blocks';
-import { getEvents, getSiteData, type EventItem } from '@/lib/content';
+import { Text } from '@/components/text';
+import { events } from '@/lib/content';
 import styles from './events.module.css';
 
 export const metadata: Metadata = { title: 'Events' };
@@ -13,26 +11,22 @@ function Photo({ src, className }: { src: string; className?: string }) {
   return <img className={className} src={src} alt="" loading="lazy" />;
 }
 
-export default async function Events() {
-  const [events, { admin }] = await Promise.all([getEvents(), getSiteData()]);
+export default function Events() {
   const upcoming = events.filter(event => event.is_upcoming);
   const others = events.filter(event => !event.is_upcoming);
-  const toolbar = (event: EventItem, list: EventItem[], i: number) =>
-    admin && <EventToolbar event={event} first={i === 0} last={i === list.length - 1} />;
 
   return (
     <>
       <h1 className="sr-only">Events</h1>
 
-      {(upcoming.length > 0 || admin) && (
+      {upcoming.length > 0 && (
         <section className={styles.upcoming} aria-label="Upcoming events">
-          <Editable k="events.upcoming.title" as="h2" className={styles.sectionTitle}>
+          <Text as="h2" className={styles.sectionTitle}>
             {upcoming.length > 1 ? 'Upcoming Events' : 'Upcoming Event'}
-          </Editable>
+          </Text>
           <div className={styles.featuredList}>
-            {upcoming.map((event, i) => (
+            {upcoming.map(event => (
               <article key={event.id} className={styles.featured}>
-                {toolbar(event, upcoming, i)}
                 <Photo src={event.photo_url} className={styles.featuredPhoto} />
                 <div className={styles.featuredBody}>
                   <h3>{event.name}</h3>
@@ -47,21 +41,15 @@ export default async function Events() {
               </article>
             ))}
           </div>
-          {admin && (
-            <div className="admin-add-row">
-              <AddEventButton upcoming label="+ Add an upcoming event" />
-            </div>
-          )}
         </section>
       )}
 
       <section className={styles.all} aria-label="Our events">
         <div className={styles.allInner}>
-          <Editable k="events.all.title" as="h2" className={styles.sectionTitle}>Our Events</Editable>
+          <Text as="h2" className={styles.sectionTitle}>Our Events</Text>
           <ul className={styles.grid}>
-            {others.map((event, i) => (
+            {others.map(event => (
               <li key={event.id} className={styles.card}>
-                {toolbar(event, others, i)}
                 <Photo src={event.photo_url} className={styles.cardPhoto} />
                 <div className={styles.cardBody}>
                   <h3>{event.name}</h3>
@@ -71,14 +59,8 @@ export default async function Events() {
               </li>
             ))}
           </ul>
-          {admin && (
-            <div className="admin-add-row">
-              <AddEventButton />
-            </div>
-          )}
         </div>
       </section>
-      <PageBlocks page="events" />
     </>
   );
 }

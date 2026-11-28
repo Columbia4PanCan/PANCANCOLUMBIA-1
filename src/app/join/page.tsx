@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
-import { Editable, EditableHref } from '@/components/editable';
-import { PageBlocks } from '@/components/page-blocks';
-import { getText } from '@/lib/content';
+import { Text } from '@/components/text';
 import styles from './join.module.css';
 
 export const metadata: Metadata = { title: 'Join' };
@@ -39,27 +37,23 @@ const forms = [
   },
 ];
 
-export default async function Join() {
-  const urls = await Promise.all(forms.map(form => getText(`join.${form.slug}.url`, form.url)));
-
+export default function Join() {
   return (
     <>
       <h1 className="sr-only">Join</h1>
       <section className={styles.forms} aria-label="Ways to get involved">
         <ul className={styles.grid}>
-          {forms.map(({ slug, name, description, action, url }, i) => (
+          {forms.map(({ slug, name, description, action, url }) => (
             <li key={slug} className={styles.card}>
-              <Editable k={`join.${slug}.name`} as="h2">{name}</Editable>
-              <Editable k={`join.${slug}.description`} as="p" multiline>{description}</Editable>
-              <a className={styles.button} href={urls[i]} target="_blank" rel="noopener noreferrer">
-                <Editable k={`join.${slug}.action`}>{action}</Editable>
+              <Text as="h2">{name}</Text>
+              <Text as="p">{description}</Text>
+              <a className={styles.button} href={url} target="_blank" rel="noopener noreferrer">
+                <Text>{action}</Text>
               </a>
-              <EditableHref k={`join.${slug}.url`} fallback={url} label="Edit form link" />
             </li>
           ))}
         </ul>
       </section>
-      <PageBlocks page="join" />
     </>
   );
 }

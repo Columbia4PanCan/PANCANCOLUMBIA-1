@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { navigation } from '@/lib/site';
 import { ChapterLogo } from './chapter-logo';
 
-export function Header({ siteName, isAdmin = false }: { siteName: string; isAdmin?: boolean }) {
+export function Header({ siteName }: { siteName: string }) {
   const pathname = usePathname();
 
   return (
@@ -27,9 +27,6 @@ export function Header({ siteName, isAdmin = false }: { siteName: string; isAdmi
           );
         })}
       </nav>
-      <Link href="/board-login/" className="site-action board-link">
-        {isAdmin ? 'Admin' : 'Board Login'}
-      </Link>
     </header>
   );
 }

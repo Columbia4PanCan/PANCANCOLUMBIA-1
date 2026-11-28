@@ -1,7 +1,6 @@
 import Image from 'next/image';
-import { getText } from '@/lib/content';
 import { site } from '@/lib/site';
-import { Editable, EditableHref } from './editable';
+import { Text } from './text';
 import styles from './home-banner.module.css';
 
 const JOIN_URL = 'https://secure.pancan.org/site/TR?fr_id=3239&pg=entry';
@@ -18,16 +17,14 @@ export function HomeBanner() {
         loading="eager"
       />
       <div className={styles.bannerCaption}>
-        <Editable k="site.name" as="h1" className="chapter-name">{site.name}</Editable>
-        <Editable k="home.tagline" as="p" className={styles.tagline}>Awareness. Community. Action.</Editable>
+        <Text as="h1" className="chapter-name">{site.name}</Text>
+        <Text as="p" className={styles.tagline}>Awareness. Community. Action.</Text>
       </div>
     </section>
   );
 }
 
-export async function ChapterStory() {
-  const [siteName, joinUrl] = await Promise.all([getText('site.name', site.name), getText('home.join.url', JOIN_URL)]);
-
+export function ChapterStory() {
   return (
     <section className={styles.story} aria-label="Our story">
       <div className={styles.panels}>
@@ -41,18 +38,15 @@ export async function ChapterStory() {
           />
         </figure>
         <div className={styles.mission}>
-          <h2 className={`chapter-name ${styles.title}`}>{siteName}</h2>
-          <Editable k="home.story" as="div" className={styles.card} multiline>
+          <h2 className={`chapter-name ${styles.title}`}>{site.name}</h2>
+          <Text as="div" className={styles.card}>
             {'PanCAN at Columbia is trying to achieve a simple goal: raising awareness and funds for pancreatic cancer patient research. Pancreatic cancer is one of the deadliest cancers, and also one of the most underfunded. After the president of the PanCAN Columbia chapter suffered a loss due to pancreatic cancer, she began volunteering in her hometown in Pittsburgh. Now, she brings together passionate students who come together to try to beat this cancer.'}
-          </Editable>
+          </Text>
         </div>
       </div>
-      <a id="join-pancan" className={styles.joinLink} href={joinUrl}>
-        <Editable k="home.join.label">Join PanCAN</Editable>
+      <a id="join-pancan" className={styles.joinLink} href={JOIN_URL}>
+        <Text>Join PanCAN</Text>
       </a>
-      <div className={styles.linkEdit}>
-        <EditableHref k="home.join.url" fallback={JOIN_URL} label="Edit Join PanCAN link" />
-      </div>
     </section>
   );
 }

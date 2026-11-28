@@ -43,15 +43,3 @@ export function renderRich(text: string): ReactNode {
   ));
 }
 
-/** Splits text into paragraphs on blank lines. */
-export function renderParagraphs(text: string, className?: string): ReactNode {
-  return text
-    .split(/\n\s*\n/)
-    .map(p => p.trim())
-    .filter(Boolean)
-    .map((p, i) => (
-      <p key={i} className={className}>
-        {renderRich(p)}
-      </p>
-    ));
-}
