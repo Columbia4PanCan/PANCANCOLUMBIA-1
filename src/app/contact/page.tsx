@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: 'Contact' };
 export default function Contact() {
   return (
     <>
-      <PageBanner title="Contact" photo="/images/columbia-pancan-community.jpg" width={1200} height={1600} position="50% 36%" />
+      <PageBanner title="Contact" />
 
       <section className={styles.org} aria-label="Email us">
         <Text as="h2">Email Us</Text>

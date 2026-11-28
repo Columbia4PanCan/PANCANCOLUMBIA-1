@@ -18,7 +18,7 @@ export default function Events() {
 
   return (
     <>
-      <PageBanner title="Events" photo="/images/events/first-tabling.jpg" width={1600} height={1426} position="50% 40%" />
+      <PageBanner title="Events" />
 
       {upcoming.length > 0 && (
         <section className={styles.upcoming} aria-label="Upcoming events">

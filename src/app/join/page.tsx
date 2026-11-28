@@ -41,7 +41,7 @@ const forms = [
 export default function Join() {
   return (
     <>
-      <PageBanner title="Join" photo="/images/pancan-community-event.jpg" width={1600} height={1200} position="50% 42%" />
+      <PageBanner title="Join" />
       <section className={styles.forms} aria-label="Ways to get involved">
         <ul className={styles.grid}>
           {forms.map(({ slug, name, description, action, url }) => (
